@@ -1,0 +1,13 @@
+interface:
+  display_name: "List Tasks"
+  short_description: "List and export Jira task views"
+  default_prompt: "Use $list-tasks to list my open Jira tasks and export them in the format I need."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "jira-mcp-readonly"
+      description: "Read-only Jira MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-readonly.jira.arm.com/mcp"
+policy:
+  allow_implicit_invocation: true
