@@ -1,0 +1,13 @@
+interface:
+  display_name: "Find Info"
+  short_description: "Search Confluence and summarize answers"
+  default_prompt: "Use $find-info to search Confluence for the best pages on a topic and summarize the useful guidance."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "confluence-mcp-readonly"
+      description: "Read-only Confluence MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-readonly.confluence.arm.com/mcp"
+policy:
+  allow_implicit_invocation: true

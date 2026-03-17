@@ -1,0 +1,10 @@
+name: "confluence-mcp-readonly"
+type: "mcp"
+transport: "streamable_http"
+url: "https://mcp-readonly.confluence.arm.com/mcp"
+auth: "oauth"
+read_only: true
+health_check:
+  command: "codex mcp list"
+  expected_status: "enabled"
+  expected_auth: "OAuth"

@@ -1,0 +1,13 @@
+interface:
+  display_name: "Find Page By Title"
+  short_description: "Locate a Confluence page by title"
+  default_prompt: "Use $find-page-by-title to locate a Confluence page by title and return the best match with page details."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "confluence-mcp-readonly"
+      description: "Read-only Confluence MCP server"
+      transport: "streamable_http"
+      url: "https://mcp-readonly.confluence.arm.com/mcp"
+policy:
+  allow_implicit_invocation: true
