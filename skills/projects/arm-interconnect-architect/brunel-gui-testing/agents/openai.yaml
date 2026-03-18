@@ -1,0 +1,12 @@
+interface:
+  display_name: "Brunel GUI Testing"
+  short_description: "Build or diagnose Brunel GUI tests"
+  default_prompt: "Use $brunel-gui-testing to verify a Brunel GUI flow live and turn it into reliable automated test coverage."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "chrome-devtools-electron-mcp"
+      description: "Brunel Electron GUI control through Chrome DevTools MCP"
+      transport: "stdio"
+policy:
+  allow_implicit_invocation: true

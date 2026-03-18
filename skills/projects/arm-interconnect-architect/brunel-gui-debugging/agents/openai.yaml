@@ -1,0 +1,12 @@
+interface:
+  display_name: "Brunel GUI Debugging"
+  short_description: "Debug Brunel UI behavior live"
+  default_prompt: "Use $brunel-gui-debugging to reproduce a Brunel UI problem, inspect DOM and console state, and isolate the cause."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "chrome-devtools-electron-mcp"
+      description: "Brunel Electron GUI control through Chrome DevTools MCP"
+      transport: "stdio"
+policy:
+  allow_implicit_invocation: true

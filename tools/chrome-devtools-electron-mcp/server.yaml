@@ -1,0 +1,22 @@
+name: "chrome-devtools-electron-mcp"
+type: "mcp"
+transport: "stdio"
+command: "bash"
+args:
+  - "tools/chrome-devtools-electron-mcp/scripts/start-mcp-server.sh"
+auth: "none"
+read_only: false
+target_application: "Interconnect Architect (Brunel)"
+config_source: "config/system.env"
+defaults:
+  ideas_root_env: "BRUNEL_IDEAS_ROOT"
+  brunel_dir_env: "BRUNEL_APP_DIR"
+  browser_host_env: "BRUNEL_REMOTE_DEBUGGING_HOST"
+  browser_port_env: "BRUNEL_REMOTE_DEBUGGING_PORT"
+  browser_url_env: "BRUNEL_BROWSER_URL"
+  launch_script: "tools/chrome-devtools-electron-mcp/scripts/start-brunel-devtools.sh"
+  proof_script: "tools/chrome-devtools-electron-mcp/scripts/prove-project-paths.sh"
+health_check:
+  launch_command: "tools/chrome-devtools-electron-mcp/scripts/start-brunel-devtools.sh"
+  proof_command: "tools/chrome-devtools-electron-mcp/scripts/prove-project-paths.sh"
+  expected_renderer_path: "/ideas/browser/project"

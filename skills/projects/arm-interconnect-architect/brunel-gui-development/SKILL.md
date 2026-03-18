@@ -1,0 +1,50 @@
+---
+name: brunel-gui-development
+description: Use when implementing or refining Brunel Angular or Electron GUI features and validating the changed behavior live through chrome-devtools-electron-mcp.
+---
+
+# Brunel GUI Development
+
+Use this skill when the task includes changing Brunel GUI code and validating
+the result in the running Electron app.
+
+## Load First
+
+- Read `skills/domains/devtools/drive-electron-gui/SKILL.md`.
+- Read `memory/preferences/brunel-gui-automation.md`.
+- Read `knowledge/projects/arm-interconnect-architect/gui/chrome-devtools-electron.md`.
+- Read `workflows/project-specific/arm-interconnect-architect-gui-electron.md`.
+
+## Default Behavior
+
+- Treat live GUI validation as required for visible or interactive changes.
+- Use `chrome-devtools-electron-mcp` as the primary validation surface.
+- Prefer reproducing the exact user flow that reaches the changed component,
+  modal, route, or layout.
+- Capture screenshots for final validation evidence.
+
+## Procedure
+
+1. Inspect the relevant Angular, Electron, CSS, or template files.
+2. Implement the requested GUI change.
+3. Launch or attach to Brunel through `chrome-devtools-electron-mcp`.
+4. Replay the affected GUI flow in the live app.
+5. Compare the rendered result and interaction behavior to the intended change.
+6. Capture screenshots and any key DOM or console evidence.
+7. Update related tests when the behavior or selectors changed.
+
+## Output Guidance
+
+- Summarize the code change briefly.
+- Include the flow used for live validation.
+- Include the evidence collected, especially screenshot paths for visible
+  changes.
+- Call out any remaining gaps, such as unverified edge cases or blocked test
+  coverage.
+
+## Avoid
+
+- Do not stop at code-only reasoning for a visible UI change.
+- Do not assume hot reload or dev mode proved the final state without replaying
+  the user flow.
+- Do not update selectors or tests blindly without checking the running GUI.

@@ -93,6 +93,19 @@ At the start of each request, the system should:
 4. Load only the skills, tools, workflows, policies, and knowledge required for
    the current task.
 
+## Configuration
+
+Machine-specific and user-specific values must live in `config/system.env`
+rather than in tracked prompts, skills, knowledge, or tool docs.
+`config/system.env.example` defines the supported variables.
+
+`AGENTS.md` may describe how configuration is resolved, but it should not be
+used as the storage location for runtime values such as usernames, local repo
+paths, or per-machine tool endpoints.
+
+When a task depends on local paths, usernames, or personal defaults, load
+`config/system.env` if it exists and resolve the named variables before acting.
+
 ## Validation and Definition of Done
 
 No task should be marked complete unless its required evidence exists.

@@ -1,0 +1,12 @@
+interface:
+  display_name: "Brunel GUI Validation"
+  short_description: "Verify Brunel GUI flows with evidence"
+  default_prompt: "Use $brunel-gui-validation to replay a Brunel GUI flow and return screenshot-backed validation evidence."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "chrome-devtools-electron-mcp"
+      description: "Brunel Electron GUI control through Chrome DevTools MCP"
+      transport: "stdio"
+policy:
+  allow_implicit_invocation: true

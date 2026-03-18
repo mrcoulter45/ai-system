@@ -1,0 +1,12 @@
+interface:
+  display_name: "Drive Electron GUI"
+  short_description: "Operate Electron GUIs via DevTools"
+  default_prompt: "Use $drive-electron-gui to control an Electron GUI, navigate the app, interact with UI elements, and capture evidence."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "chrome-devtools-electron-mcp"
+      description: "Electron GUI control through Chrome DevTools MCP"
+      transport: "stdio"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,46 @@
+---
+name: brunel-gui-validation
+description: Use when verifying or demonstrating Brunel GUI behavior, reproducing a user flow, and collecting screenshots or other live evidence through chrome-devtools-electron-mcp.
+---
+
+# Brunel GUI Validation
+
+Use this skill for live verification of existing Brunel GUI behavior.
+
+## Load First
+
+- Read `skills/domains/devtools/drive-electron-gui/SKILL.md`.
+- Read `memory/preferences/brunel-gui-automation.md`.
+- Read `knowledge/projects/arm-interconnect-architect/gui/chrome-devtools-electron.md`.
+- Read `workflows/project-specific/arm-interconnect-architect-gui-electron.md`.
+
+## Default Behavior
+
+- Reproduce the requested flow in the real Electron GUI.
+- Confirm state using both route or DOM anchors and screenshots.
+- Treat screenshots and explicit pass or fail evidence as the main output.
+
+## Procedure
+
+1. Launch or attach to Brunel through `chrome-devtools-electron-mcp`.
+2. Navigate to the start state for the requested flow.
+3. Reproduce the interaction sequence step by step.
+4. Confirm the expected tab, modal, route, or rendered output.
+5. Capture screenshots and any supporting console or DOM evidence.
+6. Report whether the behavior matched expectations, partially matched, or
+   failed.
+
+## Output Guidance
+
+- State the flow you executed.
+- State the observed result.
+- Include screenshot paths or other evidence.
+- Note the first divergence point if the validation failed.
+
+## Avoid
+
+- Do not summarize expected behavior without replaying the flow.
+- Do not claim success from a route change alone when the visible UI has not
+  been confirmed.
+- Do not omit screenshots for a visible validation task unless the user
+  explicitly says they are unnecessary.
