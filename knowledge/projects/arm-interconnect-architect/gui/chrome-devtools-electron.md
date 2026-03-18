@@ -23,26 +23,39 @@
   otherwise open visible DevTools and add extra page-selection noise.
 - The Brunel CE backend depends on the repo `CE/venv` Python environment.
 
-## Verified Controls And Selectors
+## Selector Source Of Truth
 
-### Project Flow
+Prefer the existing Playwright page objects under `$BRUNEL_IDEAS_ROOT/GUI/tests`
+as the canonical source of Brunel selectors and reusable GUI flow structure.
+Keep this document focused on when to use them, not on re-declaring their raw
+selectors.
 
-- IP select: `select[name="selectedIPVersion"]`
-- Template select: `app-project-drop-down select`
-- Create button: button text `Create`
-- New project modal: `div.modal`
-- Project name input: `input[name="projName"]`
-- Uniquifier input: `input[name="uniName"]`
-- Update button: button text `Update`
-- Existing project dialog title: `Project Already Exists`
-- Existing project confirm button: button text `Ok`
+### Project Flow References
 
-### Navigation
+- `$BRUNEL_IDEAS_ROOT/GUI/tests/modules/ui/project/project-page.ts`
+  Use for Project-page controls such as IP select, template select, Create,
+  Open, workspace labels, and migration dialog handling.
+- `$BRUNEL_IDEAS_ROOT/GUI/tests/modules/ui/project/modals/new-project-modal.ts`
+  Use for the new-project modal, project name field, uniquifier field, and
+  Update or Cancel actions.
+- `$BRUNEL_IDEAS_ROOT/GUI/tests/modules/ui/project/modals/existing-project-modal.ts`
+  Use for the `Project Already Exists` dialog and its confirmation actions.
 
-- Top-level HLS button: `button.nav-primary` with text `HLS`
-- Paths submenu button: `button.nav-secondary` with text `Paths`
-- Paths page check: role `tab` with text `Data`
-- Paths page anchor: visible `table`
+### Navigation References
+
+- `$BRUNEL_IDEAS_ROOT/GUI/tests/modules/ui/navigation-bar.ts`
+  Use for top-level navigation and hover-first secondary flows such as
+  `HLS -> Paths`.
+
+### DevTools Fallback Anchors
+
+- Project route ends with `/ideas/browser/project`.
+- `app-menu-bar` is a good readiness anchor before top-level navigation.
+- Paths validation can use a visible `Data` tab plus a visible `table` as a
+  quick live-state check.
+- If a required reusable selector is missing from `GUI/tests`, treat that as a
+  selector-maintenance task rather than adding long-lived duplicate selectors
+  to this document.
 
 ## Interaction Notes
 
@@ -50,12 +63,18 @@
   values before selecting. The displayed IP `nocs4_r0p0` maps to internal
   `nitwain_r0p0`, and the DOM option value may look like
   `12: nitwain_r0p0`.
+- If a flow already exists in `GUI/tests`, mirror the page-object behavior or
+  selector choice before inventing a DevTools-only locator.
 - Prefer `evaluate_script` for these encoded selects and for stateful menu or
   modal interactions when direct click or fill actions are brittle.
 - Refresh the snapshot after route changes, submenu expansion, or modal opens.
 - Use `list_console_messages` immediately when a project load stalls after a UI
   action. Backend Python environment failures can block the flow even when the
   clicks succeeded.
+- If the live DOM no longer matches the existing `GUI/tests` page object, the
+  live app is the behavior truth. Verify the new selector live, then update the
+  relevant `GUI/tests` page object when the task scope includes automation or
+  selector maintenance.
 
 ## Verified End-To-End Flow
 

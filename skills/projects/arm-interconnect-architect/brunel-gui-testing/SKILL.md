@@ -25,8 +25,9 @@ feature code.
   `GUI/tests` framework, page objects, fixtures, or artifact model.
 - Use `chrome-devtools-electron-mcp` when the test flow first needs deeper DOM,
   console, or Angular-state inspection.
-- Treat existing `GUI/tests/` page objects and specs as selector hints, not as
-  proof that the current UI still behaves the same way.
+- Treat existing `GUI/tests/` page objects as the selector source of truth for
+  reusable automation paths, but verify them against the live app before
+  trusting them.
 - Prefer stable selectors and visible anchors verified from the running app.
 
 ## Procedure
@@ -37,8 +38,10 @@ feature code.
 4. Reproduce the flow live through the chosen tool.
 5. Confirm the selectors, route changes, and visible anchors that make the flow
    stable.
-6. Add or update automated coverage if the task includes code changes.
-7. Re-run the manual or automated evidence path and report the result.
+6. If the relevant selector already exists in `GUI/tests`, reuse or update that
+   page object rather than documenting a duplicate selector elsewhere.
+7. Add or update automated coverage if the task includes code changes.
+8. Re-run the manual or automated evidence path and report the result.
 
 ## Output Guidance
 
@@ -53,6 +56,8 @@ feature code.
 ## Avoid
 
 - Do not invent selectors without checking the running GUI.
+- Do not add long-lived duplicate selectors to ai-system docs when the same
+  selector belongs in a `GUI/tests` page object.
 - Do not trust outdated test assumptions when the live UI disagrees.
 - Do not mark the testing task complete without either test evidence or an
   explicit manual-validation explanation.

@@ -38,6 +38,8 @@ Angular/Electron GUI through either Chrome DevTools MCP or Playwright MCP.
 ## 3. Execute Through The UI
 
 - Prefer real UI navigation rather than forcing router changes.
+- For flows already covered in `GUI/tests`, read the matching page object or
+  fixture first and reuse its selector strategy.
 - With DevTools MCP, use `click`, `hover`, `fill`, and `press_key` for
   standard controls, and `evaluate_script` for Angular `ngValue` selects or
   brittle stateful interactions.
@@ -65,6 +67,11 @@ Angular/Electron GUI through either Chrome DevTools MCP or Playwright MCP.
 - Update tests or selectors when the user-facing behavior changed.
 - For test-related work, use existing `GUI/tests` fixtures, project matrix
   conventions, and page objects as the selector source of truth.
+- If a reusable selector is missing or stale, update the corresponding
+  `GUI/tests` page object or helper in the Brunel repo after validating the
+  live DOM.
+- Do not modify `GUI/tests` during ad hoc validation unless the task explicitly
+  includes automation upkeep, selector maintenance, or test repair.
 
 ## 6. Completion Criteria
 

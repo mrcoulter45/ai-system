@@ -23,6 +23,8 @@
   options, or brittle menu and modal state transitions.
 - Prefer `browser_run_code` when reusing multi-step flows that already exist in
   `GUI/tests` page objects or fixtures.
+- Prefer `$BRUNEL_IDEAS_ROOT/GUI/tests/modules/ui/**` as the selector source of
+  truth for reusable Brunel automation flows.
 - After each meaningful transition, confirm the route or a visible anchor
   element before continuing.
 - Capture screenshots for requested evidence and after visible UI changes.
@@ -35,3 +37,6 @@
 - Prefer DevTools MCP for DOM and Angular inspection.
 - Prefer Playwright MCP for deterministic replay, uploads, and flows that
   should match `GUI/tests`.
+- If `GUI/tests` lacks a selector needed for reusable automation, add or update
+  the matching page object only when the task includes test or selector
+  maintenance. Do not edit `GUI/tests` as a side effect of one-off exploration.

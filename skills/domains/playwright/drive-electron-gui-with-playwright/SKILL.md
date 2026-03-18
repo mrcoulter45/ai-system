@@ -52,6 +52,8 @@ Use this skill for browser-style control of an Electron GUI through the
 
 - Do not invent new selectors when `GUI/tests` already contains a page object
   or fixture for the same flow.
+- Do not patch `GUI/tests` automatically during one-off exploration; only edit
+  that selector layer when the task includes reusable automation maintenance.
 - Do not skip `browser_tabs` when headed runs or DevTools windows may create
   extra targets.
 - Do not stop at a screenshot alone when a trace, console log, or saved session

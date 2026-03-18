@@ -36,7 +36,10 @@ the result in the running Electron app.
 4. Replay the affected GUI flow in the live app.
 5. Compare the rendered result and interaction behavior to the intended change.
 6. Capture screenshots and any key DOM, trace, or console evidence.
-7. Update related tests when the behavior or selectors changed.
+7. If the change affects reusable GUI selectors, update the matching
+   `GUI/tests` page object or helper instead of creating a duplicate selector
+   record in ai-system docs.
+8. Update related tests when the behavior or selectors changed.
 
 ## Output Guidance
 
