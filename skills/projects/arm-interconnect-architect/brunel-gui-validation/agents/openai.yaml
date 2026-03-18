@@ -8,5 +8,9 @@ dependencies:
       value: "chrome-devtools-electron-mcp"
       description: "Brunel Electron GUI control through Chrome DevTools MCP"
       transport: "stdio"
+    - type: "mcp"
+      value: "playwright-mcp"
+      description: "Brunel GUI replay and artifact capture through Playwright MCP"
+      transport: "stdio"
 policy:
   allow_implicit_invocation: true

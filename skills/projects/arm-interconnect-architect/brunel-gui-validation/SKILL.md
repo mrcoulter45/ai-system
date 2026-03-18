@@ -10,23 +10,29 @@ Use this skill for live verification of existing Brunel GUI behavior.
 ## Load First
 
 - Read `skills/domains/devtools/drive-electron-gui/SKILL.md`.
+- Read `skills/domains/playwright/drive-electron-gui-with-playwright/SKILL.md`
+  when a deterministic replay or Playwright artifacts would help.
 - Read `memory/preferences/brunel-gui-automation.md`.
 - Read `knowledge/projects/arm-interconnect-architect/gui/chrome-devtools-electron.md`.
+- Read `knowledge/projects/arm-interconnect-architect/gui/playwright-mcp.md`
+  when reusing `GUI/tests` patterns or selectors.
 - Read `workflows/project-specific/arm-interconnect-architect-gui-electron.md`.
 
 ## Default Behavior
 
 - Reproduce the requested flow in the real Electron GUI.
 - Confirm state using both route or DOM anchors and screenshots.
+- Use Playwright traces or saved sessions when the task benefits from
+  deterministic replay evidence.
 - Treat screenshots and explicit pass or fail evidence as the main output.
 
 ## Procedure
 
-1. Launch or attach to Brunel through `chrome-devtools-electron-mcp`.
+1. Launch or attach to Brunel through the MCP tool that best matches the task.
 2. Navigate to the start state for the requested flow.
 3. Reproduce the interaction sequence step by step.
 4. Confirm the expected tab, modal, route, or rendered output.
-5. Capture screenshots and any supporting console or DOM evidence.
+5. Capture screenshots and any supporting console, DOM, or trace evidence.
 6. Report whether the behavior matched expectations, partially matched, or
    failed.
 

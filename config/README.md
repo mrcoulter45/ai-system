@@ -14,3 +14,8 @@ should not be hardcoded in tracked repository files.
 
 The helper script `config/load-system-env.sh` is the shared entry point for
 shell-based tools that need these values at runtime.
+
+Current GUI automation integrations resolve their local runtime values here:
+
+- `BRUNEL_*` for the Electron app paths and CDP endpoint
+- `PLAYWRIGHT_MCP_*` for the Playwright MCP wrapper and artifact settings

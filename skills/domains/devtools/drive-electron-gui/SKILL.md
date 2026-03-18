@@ -14,6 +14,9 @@ Use this skill for direct live control of an Electron application through the
 - If the target app is Brunel, also read
   `memory/preferences/brunel-gui-automation.md` and
   `knowledge/projects/arm-interconnect-architect/gui/chrome-devtools-electron.md`.
+- If the task needs deterministic replay, trace artifacts, or alignment with
+  `GUI/tests`, also load
+  `skills/domains/playwright/drive-electron-gui-with-playwright/SKILL.md`.
 
 ## Default Behavior
 

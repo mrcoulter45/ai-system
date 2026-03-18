@@ -11,6 +11,7 @@ RG_BASE=(
   -n
   --hidden
   -g '!**/.git/**'
+  -g '!output/**'
   -g '!config/audit-hardcoded-values.sh'
   -g '!config/system.env'
   -g '!config/*.local.env'
@@ -38,7 +39,10 @@ for var_name in \
   AI_SYSTEM_JIRA_ASSIGNEE_DISPLAY \
   AI_SYSTEM_JIRA_ASSIGNEE_KEY \
   BRUNEL_IDEAS_ROOT \
-  BRUNEL_APP_DIR
+  BRUNEL_APP_DIR \
+  BRUNEL_BROWSER_URL \
+  PLAYWRIGHT_MCP_CDP_ENDPOINT \
+  PLAYWRIGHT_MCP_OUTPUT_DIR
 do
   value="${!var_name:-}"
   if [[ -n "$value" ]]; then

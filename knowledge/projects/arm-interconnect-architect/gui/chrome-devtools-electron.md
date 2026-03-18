@@ -80,3 +80,11 @@ The stronger proof demonstrates this sequence successfully:
 - Verify an Angular template or CSS change in the live Electron app.
 - Cross-check a manual flow against existing Playwright page objects before
   updating automated tests.
+
+## Cross-Tool Guidance
+
+- If the task needs deterministic replay, upload handling, or alignment with
+  existing Playwright page objects, switch to
+  `knowledge/projects/arm-interconnect-architect/gui/playwright-mcp.md`.
+- Keep DevTools MCP as the preferred tool for Angular state inspection,
+  console-first debugging, and ad hoc GUI exploration.

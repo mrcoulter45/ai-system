@@ -1,0 +1,25 @@
+name: "playwright-mcp"
+type: "mcp"
+transport: "stdio"
+command: "bash"
+args:
+  - "tools/playwright-mcp/scripts/start-mcp-server.sh"
+auth: "none"
+read_only: false
+config_source: "config/system.env"
+defaults:
+  cdp_endpoint_env: "PLAYWRIGHT_MCP_CDP_ENDPOINT"
+  output_dir_env: "PLAYWRIGHT_MCP_OUTPUT_DIR"
+  output_mode_env: "PLAYWRIGHT_MCP_OUTPUT_MODE"
+  save_trace_env: "PLAYWRIGHT_MCP_SAVE_TRACE"
+  save_session_env: "PLAYWRIGHT_MCP_SAVE_SESSION"
+  snapshot_mode_env: "PLAYWRIGHT_MCP_SNAPSHOT_MODE"
+  console_level_env: "PLAYWRIGHT_MCP_CONSOLE_LEVEL"
+  timeout_action_env: "PLAYWRIGHT_MCP_TIMEOUT_ACTION"
+  timeout_navigation_env: "PLAYWRIGHT_MCP_TIMEOUT_NAVIGATION"
+  test_id_attribute_env: "PLAYWRIGHT_MCP_TEST_ID_ATTRIBUTE"
+  viewport_size_env: "PLAYWRIGHT_MCP_VIEWPORT_SIZE"
+health_check:
+  launch_command: "tools/chrome-devtools-electron-mcp/scripts/start-brunel-devtools.sh"
+  proof_command: "tools/playwright-mcp/scripts/prove-brunel-project-page.sh"
+  expected_renderer_path: "/ideas/browser/project"

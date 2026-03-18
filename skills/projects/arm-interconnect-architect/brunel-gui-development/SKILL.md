@@ -11,14 +11,19 @@ the result in the running Electron app.
 ## Load First
 
 - Read `skills/domains/devtools/drive-electron-gui/SKILL.md`.
+- Read `skills/domains/playwright/drive-electron-gui-with-playwright/SKILL.md`
+  when the task should align with `GUI/tests` or benefit from traces.
 - Read `memory/preferences/brunel-gui-automation.md`.
 - Read `knowledge/projects/arm-interconnect-architect/gui/chrome-devtools-electron.md`.
+- Read `knowledge/projects/arm-interconnect-architect/gui/playwright-mcp.md`
+  when Playwright patterns or artifacts matter.
 - Read `workflows/project-specific/arm-interconnect-architect-gui-electron.md`.
 
 ## Default Behavior
 
 - Treat live GUI validation as required for visible or interactive changes.
-- Use `chrome-devtools-electron-mcp` as the primary validation surface.
+- Use `chrome-devtools-electron-mcp` for ad hoc inspection and
+  `playwright-mcp` for deterministic replay or trace-backed regression checks.
 - Prefer reproducing the exact user flow that reaches the changed component,
   modal, route, or layout.
 - Capture screenshots for final validation evidence.
@@ -27,10 +32,10 @@ the result in the running Electron app.
 
 1. Inspect the relevant Angular, Electron, CSS, or template files.
 2. Implement the requested GUI change.
-3. Launch or attach to Brunel through `chrome-devtools-electron-mcp`.
+3. Choose the GUI control surface that best matches the task.
 4. Replay the affected GUI flow in the live app.
 5. Compare the rendered result and interaction behavior to the intended change.
-6. Capture screenshots and any key DOM or console evidence.
+6. Capture screenshots and any key DOM, trace, or console evidence.
 7. Update related tests when the behavior or selectors changed.
 
 ## Output Guidance

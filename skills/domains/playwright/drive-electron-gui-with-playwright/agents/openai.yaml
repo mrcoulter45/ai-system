@@ -1,0 +1,12 @@
+interface:
+  display_name: "Drive Electron GUI With Playwright"
+  short_description: "Operate Electron GUIs via Playwright MCP"
+  default_prompt: "Use $drive-electron-gui-with-playwright to control an Electron GUI through Playwright MCP, follow multi-step flows, and capture screenshots or traces."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "playwright-mcp"
+      description: "Electron GUI control through Playwright MCP"
+      transport: "stdio"
+policy:
+  allow_implicit_invocation: true

@@ -1,24 +1,37 @@
 # Brunel GUI Automation Preferences
 
-- Primary GUI control surface: `chrome-devtools-electron-mcp`
+- Primary GUI control surfaces:
+  `chrome-devtools-electron-mcp` for live inspection and
+  `playwright-mcp` for deterministic replay aligned with `GUI/tests`
 - Config source for local paths and ports: `config/system.env`
 - IDEAS repo root: `BRUNEL_IDEAS_ROOT`
 - Brunel app dir: `BRUNEL_APP_DIR`
 - Default CDP endpoint: `BRUNEL_BROWSER_URL`
 - Default CDP host: `BRUNEL_REMOTE_DEBUGGING_HOST`
 - Default CDP port: `BRUNEL_REMOTE_DEBUGGING_PORT`
+- Default Playwright CDP endpoint: `PLAYWRIGHT_MCP_CDP_ENDPOINT`
+- Default Playwright output dir: `PLAYWRIGHT_MCP_OUTPUT_DIR`
 - Prefer `tools/chrome-devtools-electron-mcp/scripts/start-brunel-devtools.sh`
-  to launch Brunel for scripted work.
+  to launch Brunel for scripted work for either MCP tool.
 - Prefer `gui-test-headless` for repeatable automation. Use headed mode only
   when focus, hover timing, or visible rendering needs manual inspection.
 - Always run `list_pages`, `select_page`, and then `take_snapshot` before
   clicking through the GUI.
+- Always run `browser_tabs` before Playwright MCP actions when multiple targets
+  might be open.
 - Prefer `evaluate_script` for Angular `<select>` controls, encoded `ngValue`
   options, or brittle menu and modal state transitions.
+- Prefer `browser_run_code` when reusing multi-step flows that already exist in
+  `GUI/tests` page objects or fixtures.
 - After each meaningful transition, confirm the route or a visible anchor
   element before continuing.
 - Capture screenshots for requested evidence and after visible UI changes.
+- Keep Playwright traces or saved sessions when the task is about validation,
+  regression reproduction, or selector stability.
 - On failures, gather console logs, a fresh snapshot, and a screenshot before
   concluding.
 - Remember that displayed IP `nocs4_r0p0` resolves to internal
   `nitwain_r0p0` in Brunel.
+- Prefer DevTools MCP for DOM and Angular inspection.
+- Prefer Playwright MCP for deterministic replay, uploads, and flows that
+  should match `GUI/tests`.

@@ -1,7 +1,16 @@
-# Arm Interconnect Architect GUI Workflow (Electron + DevTools MCP)
+# Arm Interconnect Architect GUI Workflow (Electron Automation)
 
 Use this workflow when a task needs live interaction with the Brunel
-Angular/Electron GUI.
+Angular/Electron GUI through either Chrome DevTools MCP or Playwright MCP.
+
+## 0. Choose The Control Surface
+
+- Prefer `chrome-devtools-electron-mcp` for exploratory work, DOM and Angular
+  state inspection, console or network debugging, and quick live validation.
+- Prefer `playwright-mcp` for deterministic replay, trace-backed validation,
+  file upload flows, and tasks that should align with `GUI/tests`.
+- It is normal to use both in the same task: Playwright for stable replay,
+  DevTools for deeper inspection when the replay diverges.
 
 ## 1. Prepare Runtime
 
@@ -15,22 +24,34 @@ Angular/Electron GUI.
 
 ## 2. Attach And Discover
 
-- Attach `chrome-devtools-electron-mcp`.
-- Run `list_pages` and `select_page`.
-- Verify the selected renderer target before acting.
-- Capture a fresh `take_snapshot` and inspect route or visible landmarks.
+- If using DevTools MCP:
+  - Attach `chrome-devtools-electron-mcp`.
+  - Run `list_pages` and `select_page`.
+  - Capture a fresh `take_snapshot`.
+- If using Playwright MCP:
+  - Attach `playwright-mcp`.
+  - Run `browser_tabs` and select the correct tab when needed.
+  - Capture a `browser_snapshot` when ref-driven interaction is appropriate.
+- In either case, verify the renderer target, route, and visible landmarks
+  before acting.
 
 ## 3. Execute Through The UI
 
 - Prefer real UI navigation rather than forcing router changes.
-- Use `click`, `hover`, `fill`, and `press_key` for standard controls.
-- Use `evaluate_script` for Angular `ngValue` selects, encoded options, or
+- With DevTools MCP, use `click`, `hover`, `fill`, and `press_key` for
+  standard controls, and `evaluate_script` for Angular `ngValue` selects or
   brittle stateful interactions.
+- With Playwright MCP, use `browser_click`, `browser_fill_form`,
+  `browser_select_option`, and `browser_press_key` for straightforward steps.
+- Prefer `browser_run_code` when the flow already exists in `GUI/tests`
+  page objects or fixtures and is easier to express in Playwright code.
 - Confirm each transition before proceeding to the next one.
 
 ## 4. Collect Evidence
 
 - Capture screenshots for visible outcomes and requested outputs.
+- Keep traces or saved sessions when using Playwright MCP for regression or
+  validation work.
 - Record current route plus the element or tab that proves the state.
 - When behavior diverges, gather console messages, network activity, and a
   fresh DOM snapshot before concluding.
@@ -42,11 +63,14 @@ Angular/Electron GUI.
 - Relaunch or reload the app as needed.
 - Replay the affected flow in the live GUI.
 - Update tests or selectors when the user-facing behavior changed.
+- For test-related work, use existing `GUI/tests` fixtures, project matrix
+  conventions, and page objects as the selector source of truth.
 
 ## 6. Completion Criteria
 
 - Visible UI change: screenshot or equivalent DOM evidence exists.
 - Interactive behavior change: the affected flow has been replayed successfully
   in the running app.
-- Testing work: test coverage or explicit manual-flow evidence is provided.
+- Testing work: test coverage or explicit manual-flow evidence is provided, and
+  Playwright artifacts are retained when they materially support the result.
 - Debugging work: the likely cause plus supporting GUI evidence is captured.
