@@ -21,6 +21,8 @@ incorrectly.
 
 ## Default Behavior
 
+- Start with `chrome-devtools-electron-mcp` for first-pass debugging,
+  exploratory interaction, and live GUI understanding.
 - Reproduce the bug in the running Electron app before theorizing.
 - Collect DOM, console, and screenshot evidence early.
 - Use `evaluate_script` for targeted state inspection or hypothesis checks.
@@ -31,6 +33,8 @@ incorrectly.
 ## Procedure
 
 1. Launch or attach to Brunel through the MCP tool that best matches the bug.
+   Default to `chrome-devtools-electron-mcp` unless deterministic replay is the
+   clearly better first step.
 2. Reproduce the faulty flow step by step.
 3. Capture a fresh snapshot and screenshot at the first visible divergence.
 4. Collect console messages and relevant network activity.

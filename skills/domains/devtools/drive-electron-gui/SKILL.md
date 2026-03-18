@@ -20,6 +20,8 @@ Use this skill for direct live control of an Electron application through the
 
 ## Default Behavior
 
+- Prefer this skill for debugging, exploratory interaction, and understanding
+  live GUI behavior.
 - Ensure the Electron app is running with a CDP endpoint before attaching.
 - Always run `list_pages` and `select_page` before taking action.
 - Prefer `take_snapshot` before a batch of UI interactions.
@@ -54,6 +56,8 @@ Use this skill for direct live control of an Electron application through the
 
 ## Avoid
 
+- Do not default to this tool for creating or updating `GUI/tests` coverage
+  when Playwright MCP can express the flow as reusable automation.
 - Do not click from a stale snapshot.
 - Do not assume `<select>` option values match the user-facing labels.
 - Do not treat a route change as success without checking visible UI anchors.

@@ -59,6 +59,8 @@ selector and workflow knowledge:
 
 ## When Playwright MCP Is The Better Fit
 
+- the task is GUI testing work, especially creating or updating tests in
+  `GUI/tests`
 - the task should mirror existing automation or produce a new automated path
 - the task needs Playwright traces, screenshot artifacts, or upload handling
 - the task benefits from cohesive multi-step code via `browser_run_code`
@@ -69,3 +71,5 @@ selector and workflow knowledge:
 - the task centers on DOM, console, network, or Angular state inspection
 - the task is exploratory and not yet ready for deterministic replay
 - the task needs targeted CDP-style debugging more than browser-style control
+- the first question is "what is the GUI doing?" rather than "what test should
+  we write?"

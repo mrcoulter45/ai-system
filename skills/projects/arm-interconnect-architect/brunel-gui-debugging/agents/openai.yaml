@@ -1,7 +1,7 @@
 interface:
   display_name: "Brunel GUI Debugging"
   short_description: "Debug Brunel UI behavior live"
-  default_prompt: "Use $brunel-gui-debugging to reproduce a Brunel UI problem, inspect DOM and console state, and isolate the cause."
+  default_prompt: "Use $brunel-gui-debugging to debug a Brunel UI problem with a DevTools-first workflow, and bring in Playwright only when deterministic replay will help isolate the cause."
 dependencies:
   tools:
     - type: "mcp"

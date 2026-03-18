@@ -17,6 +17,8 @@ Use this skill for browser-style control of an Electron GUI through the
 
 ## Default Behavior
 
+- Prefer this skill for GUI testing tasks, especially when the resulting flow
+  should live in or align with `GUI/tests`.
 - Ensure the Electron app is running with a CDP endpoint before attaching.
 - Always inspect `browser_tabs` before acting when multiple targets may exist.
 - Prefer `browser_snapshot` for ref-driven clicks and form fills.
@@ -50,6 +52,8 @@ Use this skill for browser-style control of an Electron GUI through the
 
 ## Avoid
 
+- Do not use this as the first tool for ad hoc debugging when DevTools DOM,
+  console, or Angular inspection is the main need.
 - Do not invent new selectors when `GUI/tests` already contains a page object
   or fixture for the same flow.
 - Do not patch `GUI/tests` automatically during one-off exploration; only edit

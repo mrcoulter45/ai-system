@@ -102,6 +102,9 @@ The stronger proof demonstrates this sequence successfully:
 
 ## Cross-Tool Guidance
 
+- For GUI testing tasks, especially anything that creates or updates
+  `GUI/tests`, prefer
+  `knowledge/projects/arm-interconnect-architect/gui/playwright-mcp.md`.
 - If the task needs deterministic replay, upload handling, or alignment with
   existing Playwright page objects, switch to
   `knowledge/projects/arm-interconnect-architect/gui/playwright-mcp.md`.

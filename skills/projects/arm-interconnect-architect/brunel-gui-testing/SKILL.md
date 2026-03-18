@@ -19,6 +19,8 @@ feature code.
 
 ## Default Behavior
 
+- Start with `playwright-mcp` for GUI testing tasks, especially when creating,
+  updating, or repairing coverage under `GUI/tests`.
 - Use live Electron interaction to confirm the real flow before or after
   editing automated tests.
 - Prefer `playwright-mcp` when the task should map directly onto the local
@@ -34,7 +36,8 @@ feature code.
 
 1. Identify the target GUI flow or failing test scenario.
 2. Inspect the related test or page-object files as needed.
-3. Choose Playwright MCP or DevTools MCP based on the task shape.
+3. Choose Playwright MCP as the default tool, and bring in DevTools MCP only
+   when deeper inspection or exploratory debugging is needed.
 4. Reproduce the flow live through the chosen tool.
 5. Confirm the selectors, route changes, and visible anchors that make the flow
    stable.

@@ -6,6 +6,20 @@ the Chrome DevTools Protocol using `chrome-devtools-mcp`.
 In this repository, the default target application is Arm Interconnect
 Architect (Brunel).
 
+## Primary Role In This Repo
+
+Use Chrome DevTools MCP as the default GUI tool for debugging-oriented work:
+
+- debugging Angular or Electron behavior through live DOM, console, and network
+  inspection
+- exploratory interaction when the flow is not yet understood well enough for
+  deterministic automation
+- general understanding of current GUI state, route transitions, and rendered
+  behavior
+
+If the main task is creating or updating automated GUI coverage under
+`GUI/tests`, prefer `playwright-mcp` first.
+
 ## Backing Server
 
 - Server name: `chrome-devtools-electron-mcp`
@@ -31,6 +45,7 @@ Architect (Brunel).
 ## Use For
 
 - opening Brunel with a CDP endpoint and attaching a DevTools MCP client
+- exploratory GUI interaction while learning or debugging the flow
 - navigating tabs, submenus, modals, and forms in the Electron GUI
 - capturing screenshots and DOM snapshots as validation evidence
 - debugging Angular or Electron UI behavior through DOM inspection, console
@@ -103,6 +118,14 @@ Architect (Brunel).
   live Electron app.
 - Compare a manual GUI flow with an existing Playwright page-object selector
   before updating tests.
+
+## When To Prefer Playwright Instead
+
+- the task is creating, updating, or repairing tests under `GUI/tests`
+- the flow should become reusable automated coverage rather than one-off live
+  exploration
+- traces, sessions, or other Playwright artifacts are part of the expected test
+  output
 
 ## Suggested Codex Config
 

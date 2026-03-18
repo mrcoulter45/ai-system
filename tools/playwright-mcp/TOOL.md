@@ -6,6 +6,17 @@ official `@playwright/mcp` server.
 In this repository, the default Electron target is Arm Interconnect Architect
 (Brunel), connected through Chromium's CDP endpoint.
 
+## Primary Role In This Repo
+
+Use Playwright MCP as the default GUI tool for testing-oriented work:
+
+- creating, updating, or repairing coverage under `GUI/tests`
+- replaying stable end-to-end flows with reusable automation patterns
+- collecting traces, screenshots, and other artifacts that support test work
+
+If the main need is debugging, exploratory interaction, or understanding live
+GUI state, prefer `chrome-devtools-electron-mcp` first.
+
 ## Backing Server
 
 - Server name: `playwright-mcp`
@@ -35,6 +46,7 @@ In this repository, the default Electron target is Arm Interconnect Architect
 
 ## Use For
 
+- creating or updating automated GUI checks under `GUI/tests`
 - deterministic GUI replay with screenshots, traces, and saved sessions
 - workflows that map closely to existing Playwright tests or page objects
 - file upload, download, tab, and dialog flows that benefit from browser-style
@@ -87,6 +99,8 @@ In this repository, the default Electron target is Arm Interconnect Architect
 
 ## When To Prefer Playwright Over DevTools
 
+- the task is a GUI testing task, especially one that creates or updates
+  `GUI/tests`
 - the task should mirror or extend existing coverage under `GUI/tests`
 - the flow benefits from saved traces or Playwright screenshots
 - file upload, download, focus handling, or dialog interaction matters
@@ -98,6 +112,8 @@ In this repository, the default Electron target is Arm Interconnect Architect
 - console or network inspection is the primary objective
 - you need quick exploratory interaction without structuring a deterministic
   replay
+- the first goal is to understand how the GUI behaves before deciding what
+  automated path should exist
 
 ## Suggested Codex Config
 

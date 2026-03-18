@@ -11,6 +11,10 @@
 - Default CDP port: `BRUNEL_REMOTE_DEBUGGING_PORT`
 - Default Playwright CDP endpoint: `PLAYWRIGHT_MCP_CDP_ENDPOINT`
 - Default Playwright output dir: `PLAYWRIGHT_MCP_OUTPUT_DIR`
+- Default tool for GUI testing tasks and `GUI/tests` maintenance:
+  `playwright-mcp`
+- Default tool for debugging, exploratory interaction, and understanding GUI
+  behavior: `chrome-devtools-electron-mcp`
 - Prefer `tools/chrome-devtools-electron-mcp/scripts/start-brunel-devtools.sh`
   to launch Brunel for scripted work for either MCP tool.
 - Prefer `gui-test-headless` for repeatable automation. Use headed mode only
@@ -37,6 +41,10 @@
 - Prefer DevTools MCP for DOM and Angular inspection.
 - Prefer Playwright MCP for deterministic replay, uploads, and flows that
   should match `GUI/tests`.
+- Prefer Playwright MCP when creating, updating, or repairing coverage under
+  `GUI/tests`.
+- Prefer DevTools MCP when the first job is to understand what the GUI is
+  doing, inspect live state, or debug why a flow diverges.
 - If `GUI/tests` lacks a selector needed for reusable automation, add or update
   the matching page object only when the task includes test or selector
   maintenance. Do not edit `GUI/tests` as a side effect of one-off exploration.

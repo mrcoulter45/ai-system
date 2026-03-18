@@ -5,8 +5,12 @@ Angular/Electron GUI through either Chrome DevTools MCP or Playwright MCP.
 
 ## 0. Choose The Control Surface
 
+- If the task is creating, updating, or repairing automated GUI coverage under
+  `GUI/tests`, start with `playwright-mcp`.
 - Prefer `chrome-devtools-electron-mcp` for exploratory work, DOM and Angular
   state inspection, console or network debugging, and quick live validation.
+- If the task is debugging, exploratory interaction, or general understanding
+  of GUI behavior, start with `chrome-devtools-electron-mcp`.
 - Prefer `playwright-mcp` for deterministic replay, trace-backed validation,
   file upload flows, and tasks that should align with `GUI/tests`.
 - It is normal to use both in the same task: Playwright for stable replay,
@@ -40,6 +44,7 @@ Angular/Electron GUI through either Chrome DevTools MCP or Playwright MCP.
 - Prefer real UI navigation rather than forcing router changes.
 - For flows already covered in `GUI/tests`, read the matching page object or
   fixture first and reuse its selector strategy.
+- For GUI testing tasks, prefer Playwright MCP as the primary execution tool.
 - With DevTools MCP, use `click`, `hover`, `fill`, and `press_key` for
   standard controls, and `evaluate_script` for Angular `ngValue` selects or
   brittle stateful interactions.
@@ -72,6 +77,8 @@ Angular/Electron GUI through either Chrome DevTools MCP or Playwright MCP.
   live DOM.
 - Do not modify `GUI/tests` during ad hoc validation unless the task explicitly
   includes automation upkeep, selector maintenance, or test repair.
+- Do not default to DevTools MCP for `GUI/tests` authoring when Playwright MCP
+  can express the same flow as reusable automation.
 
 ## 6. Completion Criteria
 
