@@ -23,6 +23,18 @@
   otherwise open visible DevTools and add extra page-selection noise.
 - The Brunel CE backend depends on the repo `CE/venv` Python environment.
 
+## Development Usage
+
+Use DevTools MCP heavily during new GUI feature development and UI or UX
+iteration. The main advantage is immediate visual validation: as soon as a
+change is implemented, attach to the running app, replay the affected flow, and
+confirm the rendered result and basic interaction before moving on to the next
+change.
+
+Playwright remains the better default for `GUI/tests` authoring or regression
+coverage, but DevTools MCP should be the routine first stop for fast visual
+feedback while building the feature.
+
 ## Selector Source Of Truth
 
 Prefer the existing Playwright page objects under `$BRUNEL_IDEAS_ROOT/GUI/tests`
@@ -105,6 +117,8 @@ The stronger proof demonstrates this sequence successfully:
 - For GUI testing tasks, especially anything that creates or updates
   `GUI/tests`, prefer
   `knowledge/projects/arm-interconnect-architect/gui/playwright-mcp.md`.
+- For new GUI feature development, UI or UX iteration, and immediate visual
+  confirmation after implementation, keep using this DevTools MCP guidance.
 - If the task needs deterministic replay, upload handling, or alignment with
   existing Playwright page objects, switch to
   `knowledge/projects/arm-interconnect-architect/gui/playwright-mcp.md`.

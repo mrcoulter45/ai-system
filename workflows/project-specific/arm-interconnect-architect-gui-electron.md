@@ -9,6 +9,9 @@ Angular/Electron GUI through either Chrome DevTools MCP or Playwright MCP.
   `GUI/tests`, start with `playwright-mcp`.
 - Prefer `chrome-devtools-electron-mcp` for exploratory work, DOM and Angular
   state inspection, console or network debugging, and quick live validation.
+- If the task is active GUI feature development or UI or UX iteration, start
+  with `chrome-devtools-electron-mcp` for immediate visual validation of each
+  meaningful change.
 - If the task is debugging, exploratory interaction, or general understanding
   of GUI behavior, start with `chrome-devtools-electron-mcp`.
 - Prefer `playwright-mcp` for deterministic replay, trace-backed validation,
@@ -68,6 +71,9 @@ Angular/Electron GUI through either Chrome DevTools MCP or Playwright MCP.
 - If code changes are required, edit the relevant Angular, Electron, or test
   files.
 - Relaunch or reload the app as needed.
+- Use DevTools MCP to replay the affected flow immediately after meaningful
+  visible or interactive changes.
+- Confirm the updated UI or UX visually in the running app before continuing.
 - Replay the affected flow in the live GUI.
 - Update tests or selectors when the user-facing behavior changed.
 - For test-related work, use existing `GUI/tests` fixtures, project matrix
@@ -85,6 +91,8 @@ Angular/Electron GUI through either Chrome DevTools MCP or Playwright MCP.
 - Visible UI change: screenshot or equivalent DOM evidence exists.
 - Interactive behavior change: the affected flow has been replayed successfully
   in the running app.
+- New GUI feature development: DevTools-backed visual validation exists for the
+  implemented UI or UX change before the task is considered complete.
 - Testing work: test coverage or explicit manual-flow evidence is provided, and
   Playwright artifacts are retained when they materially support the result.
 - Debugging work: the likely cause plus supporting GUI evidence is captured.

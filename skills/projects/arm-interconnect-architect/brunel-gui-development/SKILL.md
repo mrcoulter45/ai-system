@@ -22,8 +22,12 @@ the result in the running Electron app.
 ## Default Behavior
 
 - Treat live GUI validation as required for visible or interactive changes.
-- Use `chrome-devtools-electron-mcp` for ad hoc inspection and
-  `playwright-mcp` for deterministic replay or trace-backed regression checks.
+- Start with `chrome-devtools-electron-mcp` during development of new GUI
+  features so each meaningful UI or UX change can be visually validated
+  immediately in the running app.
+- Use `chrome-devtools-electron-mcp` for immediate visual validation and ad hoc
+  inspection, and `playwright-mcp` for deterministic replay or trace-backed
+  regression checks.
 - Prefer reproducing the exact user flow that reaches the changed component,
   modal, route, or layout.
 - Capture screenshots for final validation evidence.
@@ -32,14 +36,17 @@ the result in the running Electron app.
 
 1. Inspect the relevant Angular, Electron, CSS, or template files.
 2. Implement the requested GUI change.
-3. Choose the GUI control surface that best matches the task.
-4. Replay the affected GUI flow in the live app.
-5. Compare the rendered result and interaction behavior to the intended change.
-6. Capture screenshots and any key DOM, trace, or console evidence.
-7. If the change affects reusable GUI selectors, update the matching
+3. Use DevTools MCP to replay the affected GUI flow as soon as the change is
+   ready for visual inspection.
+4. Compare the rendered result and interaction behavior to the intended change.
+5. Repeat the edit-and-validate loop until the visible behavior looks correct.
+6. Bring in Playwright MCP when the task also needs deterministic replay,
+   trace-backed validation, or `GUI/tests` updates.
+7. Capture screenshots and any key DOM, trace, or console evidence.
+8. If the change affects reusable GUI selectors, update the matching
    `GUI/tests` page object or helper instead of creating a duplicate selector
    record in ai-system docs.
-8. Update related tests when the behavior or selectors changed.
+9. Update related tests when the behavior or selectors changed.
 
 ## Output Guidance
 
@@ -53,6 +60,8 @@ the result in the running Electron app.
 ## Avoid
 
 - Do not stop at code-only reasoning for a visible UI change.
+- Do not wait until the end of the task to visually validate a new GUI feature
+  if DevTools MCP can confirm the change earlier.
 - Do not assume hot reload or dev mode proved the final state without replaying
   the user flow.
 - Do not update selectors or tests blindly without checking the running GUI.

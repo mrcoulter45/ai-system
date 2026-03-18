@@ -8,7 +8,8 @@ Architect (Brunel).
 
 ## Primary Role In This Repo
 
-Use Chrome DevTools MCP as the default GUI tool for debugging-oriented work:
+Use Chrome DevTools MCP as the default GUI tool for development and
+debugging-oriented work:
 
 - debugging Angular or Electron behavior through live DOM, console, and network
   inspection
@@ -16,6 +17,9 @@ Use Chrome DevTools MCP as the default GUI tool for debugging-oriented work:
   deterministic automation
 - general understanding of current GUI state, route transitions, and rendered
   behavior
+- immediate visual validation of newly implemented GUI changes during feature
+  development
+- confirming UI or UX updates in the running app as soon as they are built
 
 If the main task is creating or updating automated GUI coverage under
 `GUI/tests`, prefer `playwright-mcp` first.
@@ -46,6 +50,7 @@ If the main task is creating or updating automated GUI coverage under
 
 - opening Brunel with a CDP endpoint and attaching a DevTools MCP client
 - exploratory GUI interaction while learning or debugging the flow
+- immediate validation of in-progress GUI feature work
 - navigating tabs, submenus, modals, and forms in the Electron GUI
 - capturing screenshots and DOM snapshots as validation evidence
 - debugging Angular or Electron UI behavior through DOM inspection, console
@@ -62,13 +67,15 @@ If the main task is creating or updating automated GUI coverage under
 3. Run `list_pages` and `select_page` to choose the Brunel renderer page.
 4. Use `take_snapshot` before interaction so clicks and fills use the latest UI
    state.
-5. Use `click`, `fill`, `hover`, and `press_key` for straightforward controls.
-6. Prefer `evaluate_script` for Angular controls that use `ngValue`,
+5. During feature development, replay the changed GUI flow as soon as the code
+   is ready enough to inspect visually.
+6. Use `click`, `fill`, `hover`, and `press_key` for straightforward controls.
+7. Prefer `evaluate_script` for Angular controls that use `ngValue`,
    dynamically-rendered menus, or brittle state transitions.
-7. After major state changes, refresh the snapshot and confirm expected route,
+8. After major state changes, refresh the snapshot and confirm expected route,
    dialog, or visible anchor element.
-8. Capture `take_screenshot` evidence for requested outputs or validation.
-9. On failures, collect `list_console_messages`, `list_network_requests`,
+9. Capture `take_screenshot` evidence for requested outputs or validation.
+10. On failures, collect `list_console_messages`, `list_network_requests`,
    updated snapshots, and screenshots before concluding.
 
 ## High-Value Operations
@@ -116,6 +123,8 @@ If the main task is creating or updating automated GUI coverage under
 - Reproduce a modal failure, inspect the DOM state, and collect console output.
 - Verify a CSS or Angular template change by walking the affected flow in the
   live Electron app.
+- Validate a newly implemented GUI feature immediately after coding it to make
+  sure the visual result and basic interaction match expectations.
 - Compare a manual GUI flow with an existing Playwright page-object selector
   before updating tests.
 

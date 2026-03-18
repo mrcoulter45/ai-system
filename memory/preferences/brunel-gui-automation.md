@@ -15,6 +15,8 @@
   `playwright-mcp`
 - Default tool for debugging, exploratory interaction, and understanding GUI
   behavior: `chrome-devtools-electron-mcp`
+- Default tool for immediate visual validation during new GUI feature
+  development and UI or UX iteration: `chrome-devtools-electron-mcp`
 - Prefer `tools/chrome-devtools-electron-mcp/scripts/start-brunel-devtools.sh`
   to launch Brunel for scripted work for either MCP tool.
 - Prefer `gui-test-headless` for repeatable automation. Use headed mode only
@@ -32,6 +34,9 @@
 - After each meaningful transition, confirm the route or a visible anchor
   element before continuing.
 - Capture screenshots for requested evidence and after visible UI changes.
+- During GUI feature development, use DevTools MCP repeatedly after meaningful
+  code changes to confirm the UI renders correctly and the updated interaction
+  works before moving on.
 - Keep Playwright traces or saved sessions when the task is about validation,
   regression reproduction, or selector stability.
 - On failures, gather console logs, a fresh snapshot, and a screenshot before
@@ -45,6 +50,8 @@
   `GUI/tests`.
 - Prefer DevTools MCP when the first job is to understand what the GUI is
   doing, inspect live state, or debug why a flow diverges.
+- Prefer DevTools MCP while actively building or refining a visible GUI feature
+  so UI or UX changes can be visually confirmed immediately in the running app.
 - If `GUI/tests` lacks a selector needed for reusable automation, add or update
   the matching page object only when the task includes test or selector
   maintenance. Do not edit `GUI/tests` as a side effect of one-off exploration.

@@ -22,6 +22,8 @@ Use this skill for live verification of existing Brunel GUI behavior.
 
 - Reproduce the requested flow in the real Electron GUI.
 - Confirm state using both route or DOM anchors and screenshots.
+- Prefer DevTools MCP for fast visual confirmation of recent GUI changes when
+  the task is about checking that a new implementation looks and behaves right.
 - Use Playwright traces or saved sessions when the task benefits from
   deterministic replay evidence.
 - Treat screenshots and explicit pass or fail evidence as the main output.
