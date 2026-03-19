@@ -13,6 +13,7 @@ Use Playwright MCP as the default GUI tool for testing-oriented work:
 - creating, updating, or repairing coverage under `GUI/tests`
 - replaying stable end-to-end flows with reusable automation patterns
 - collecting traces, screenshots, and other artifacts that support test work
+- delivering the automated completion criteria for new GUI features
 
 If the main need is debugging, exploratory interaction, or understanding live
 GUI state, prefer `chrome-devtools-electron-mcp` first.
@@ -47,6 +48,9 @@ GUI state, prefer `chrome-devtools-electron-mcp` first.
 ## Use For
 
 - creating or updating automated GUI checks under `GUI/tests`
+- covering functional behavior for newly implemented GUI features
+- covering template or rendering correctness for newly implemented GUI features
+- covering CSS styling and visual integrity for newly implemented GUI features
 - deterministic GUI replay with screenshots, traces, and saved sessions
 - workflows that map closely to existing Playwright tests or page objects
 - file upload, download, tab, and dialog flows that benefit from browser-style
@@ -95,12 +99,17 @@ GUI state, prefer `chrome-devtools-electron-mcp` first.
 4. Use `browser_tabs` to confirm the Electron renderer page is selected.
 5. Prefer `browser_run_code` when following established `GUI/tests` page-object
    flows.
-6. Capture screenshots, traces, and console output as evidence.
+6. For new GUI feature work, create or update Playwright coverage under
+   `$BRUNEL_IDEAS_ROOT/GUI/tests` for behavior, rendering, and styling.
+7. Execute the relevant tests and confirm they pass.
+8. Capture screenshots, traces, and console output as evidence.
 
 ## When To Prefer Playwright Over DevTools
 
 - the task is a GUI testing task, especially one that creates or updates
   `GUI/tests`
+- the task is delivering a new GUI feature that is not complete until the
+  automated coverage exists and passes
 - the task should mirror or extend existing coverage under `GUI/tests`
 - the flow benefits from saved traces or Playwright screenshots
 - file upload, download, focus handling, or dialog interaction matters
@@ -150,3 +159,5 @@ variables into the Playwright MCP CLI flags.
   navigate or open arbitrary local files.
 - `browser_run_code` is powerful and should be preferred for cohesive
   multi-step flows, but keep the code snippets focused and auditable.
+- Writing tests is not sufficient by itself when the workflow requires passing
+  automation; keep the executed pass result as part of the task evidence.

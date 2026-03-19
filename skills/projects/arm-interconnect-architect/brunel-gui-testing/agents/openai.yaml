@@ -1,7 +1,7 @@
 interface:
   display_name: "Brunel GUI Testing"
   short_description: "Build or diagnose Brunel GUI tests"
-  default_prompt: "Use $brunel-gui-testing to handle Brunel GUI testing with a Playwright-first workflow, and use DevTools only when deeper live inspection is needed."
+  default_prompt: "Use $brunel-gui-testing to create or update comprehensive Playwright coverage under $BRUNEL_IDEAS_ROOT/GUI/tests for behavior, rendering, and styling, and verify the relevant tests pass before the task is complete."
 dependencies:
   tools:
     - type: "mcp"

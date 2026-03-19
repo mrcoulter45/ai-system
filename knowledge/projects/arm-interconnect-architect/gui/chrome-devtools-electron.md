@@ -34,6 +34,8 @@ change.
 Playwright remains the better default for `GUI/tests` authoring or regression
 coverage, but DevTools MCP should be the routine first stop for fast visual
 feedback while building the feature.
+For feature delivery, this visual validation does not replace the required
+Playwright completion checks under `$BRUNEL_IDEAS_ROOT/GUI/tests`.
 
 ## Selector Source Of Truth
 

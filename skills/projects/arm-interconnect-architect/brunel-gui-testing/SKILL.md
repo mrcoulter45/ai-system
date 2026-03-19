@@ -21,6 +21,8 @@ feature code.
 
 - Start with `playwright-mcp` for GUI testing tasks, especially when creating,
   updating, or repairing coverage under `GUI/tests`.
+- For newly implemented GUI features, comprehensive Playwright coverage is
+  required under `$BRUNEL_IDEAS_ROOT/GUI/tests`.
 - Use live Electron interaction to confirm the real flow before or after
   editing automated tests.
 - Prefer `playwright-mcp` when the task should map directly onto the local
@@ -30,6 +32,9 @@ feature code.
 - Treat existing `GUI/tests/` page objects as the selector source of truth for
   reusable automation paths, but verify them against the live app before
   trusting them.
+- Ensure the resulting coverage spans functional behavior, template or
+  rendering correctness, and CSS styling or visual integrity when the task is
+  a new GUI feature.
 - Prefer stable selectors and visible anchors verified from the running app.
 
 ## Procedure
@@ -43,8 +48,10 @@ feature code.
    stable.
 6. If the relevant selector already exists in `GUI/tests`, reuse or update that
    page object rather than documenting a duplicate selector elsewhere.
-7. Add or update automated coverage if the task includes code changes.
-8. Re-run the manual or automated evidence path and report the result.
+7. Add or update automated coverage under `$BRUNEL_IDEAS_ROOT/GUI/tests` for
+   behavior, rendering, and styling expectations as required by the task.
+8. Execute the relevant Playwright tests and verify they pass.
+9. Re-run the manual or automated evidence path and report the result.
 
 ## Output Guidance
 
@@ -54,7 +61,7 @@ feature code.
   against the Electron app.
 - Keep Playwright traces or screenshots when they support the resulting test
   update or diagnosis.
-- If automated tests were not run, state that explicitly.
+- State which tests were executed and confirm whether they passed.
 
 ## Avoid
 
@@ -62,5 +69,5 @@ feature code.
 - Do not add long-lived duplicate selectors to ai-system docs when the same
   selector belongs in a `GUI/tests` page object.
 - Do not trust outdated test assumptions when the live UI disagrees.
-- Do not mark the testing task complete without either test evidence or an
-  explicit manual-validation explanation.
+- Do not mark the testing task complete without executed passing test evidence
+  when the workflow requires automation.

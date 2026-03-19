@@ -1,7 +1,7 @@
 interface:
   display_name: "Brunel GUI Validation"
   short_description: "Verify Brunel GUI flows with evidence"
-  default_prompt: "Use $brunel-gui-validation to replay a Brunel GUI flow and return screenshot-backed validation evidence."
+  default_prompt: "Use $brunel-gui-validation to replay a Brunel GUI flow, return screenshot-backed validation evidence, and confirm whether the required Playwright completion checks have passed for newly implemented features."
 dependencies:
   tools:
     - type: "mcp"

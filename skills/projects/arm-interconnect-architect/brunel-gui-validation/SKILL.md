@@ -26,6 +26,9 @@ Use this skill for live verification of existing Brunel GUI behavior.
   the task is about checking that a new implementation looks and behaves right.
 - Use Playwright traces or saved sessions when the task benefits from
   deterministic replay evidence.
+- For newly implemented GUI features, treat this validation as complementary to
+  the required Playwright coverage and passing test run under
+  `$BRUNEL_IDEAS_ROOT/GUI/tests`.
 - Treat screenshots and explicit pass or fail evidence as the main output.
 
 ## Procedure
@@ -43,6 +46,8 @@ Use this skill for live verification of existing Brunel GUI behavior.
 - State the flow you executed.
 - State the observed result.
 - Include screenshot paths or other evidence.
+- Note whether the associated Playwright completion checks passed, if the task
+  is a newly implemented GUI feature.
 - Note the first divergence point if the validation failed.
 
 ## Avoid

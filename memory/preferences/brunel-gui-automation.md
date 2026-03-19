@@ -17,6 +17,12 @@
   behavior: `chrome-devtools-electron-mcp`
 - Default tool for immediate visual validation during new GUI feature
   development and UI or UX iteration: `chrome-devtools-electron-mcp`
+- New GUI feature work is not complete with implementation alone.
+- Expected engineering standard for new GUI features:
+  clean architecture, strong software practices, and polished modern CSS
+  styling that fits the surrounding Brunel UI.
+- Required automated coverage location for new GUI features:
+  `$BRUNEL_IDEAS_ROOT/GUI/tests`
 - Prefer `tools/chrome-devtools-electron-mcp/scripts/start-brunel-devtools.sh`
   to launch Brunel for scripted work for either MCP tool.
 - Prefer `gui-test-headless` for repeatable automation. Use headed mode only
@@ -31,6 +37,9 @@
   `GUI/tests` page objects or fixtures.
 - Prefer `$BRUNEL_IDEAS_ROOT/GUI/tests/modules/ui/**` as the selector source of
   truth for reusable Brunel automation flows.
+- For newly implemented GUI features, Playwright coverage should include:
+  functional behavior, template or rendering correctness, and CSS styling or
+  visual integrity.
 - After each meaningful transition, confirm the route or a visible anchor
   element before continuing.
 - Capture screenshots for requested evidence and after visible UI changes.
@@ -48,6 +57,9 @@
   should match `GUI/tests`.
 - Prefer Playwright MCP when creating, updating, or repairing coverage under
   `GUI/tests`.
+- Do not consider a new GUI feature complete until the relevant Playwright
+  tests under `$BRUNEL_IDEAS_ROOT/GUI/tests` have been executed and verified as
+  passing.
 - Prefer DevTools MCP when the first job is to understand what the GUI is
   doing, inspect live state, or debug why a flow diverges.
 - Prefer DevTools MCP while actively building or refining a visible GUI feature

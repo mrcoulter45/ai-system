@@ -23,6 +23,9 @@ debugging-oriented work:
 
 If the main task is creating or updating automated GUI coverage under
 `GUI/tests`, prefer `playwright-mcp` first.
+For new GUI feature delivery, treat DevTools MCP visual validation as
+necessary but not sufficient; the completion bar still includes passing
+Playwright coverage.
 
 ## Backing Server
 
@@ -57,6 +60,8 @@ If the main task is creating or updating automated GUI coverage under
   logs, and targeted script evaluation
 - reproducing GUI flows before or after code changes
 - checking CSS, templates, routing, and interactive state from the running app
+- confirming that newly implemented UI or UX changes look correct before
+  handing off to the Playwright completion checks
 
 ## Primary Workflow
 

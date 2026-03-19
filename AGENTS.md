@@ -114,11 +114,13 @@ Typical completion requirements include:
 
 - implementation evidence for changed behavior
 - test evidence for logic or interaction changes
+- execution evidence for automated tests when the selected workflow requires
+  passing test runs
 - UI evidence for visible changes
 - reviewer confirmation that required policies were satisfied
 
 Reviewer gates must downgrade the outcome to partial or failed if any mandatory
-validation is missing.
+validation is missing, including required passing test execution.
 
 ## Repository Intent
 

@@ -70,6 +70,9 @@ Angular/Electron GUI through either Chrome DevTools MCP or Playwright MCP.
 
 - If code changes are required, edit the relevant Angular, Electron, or test
   files.
+- Implement new GUI features with clean architecture, strong software
+  practices, and polished modern CSS styling that fits the surrounding Brunel
+  UI.
 - Relaunch or reload the app as needed.
 - Use DevTools MCP to replay the affected flow immediately after meaningful
   visible or interactive changes.
@@ -78,6 +81,12 @@ Angular/Electron GUI through either Chrome DevTools MCP or Playwright MCP.
 - Update tests or selectors when the user-facing behavior changed.
 - For test-related work, use existing `GUI/tests` fixtures, project matrix
   conventions, and page objects as the selector source of truth.
+- For new GUI feature work, create or update Playwright coverage under
+  `$BRUNEL_IDEAS_ROOT/GUI/tests`.
+- Ensure that coverage includes functional behavior, template or rendering
+  correctness, and CSS styling or visual integrity.
+- Execute the relevant Playwright tests and verify they pass before marking the
+  task complete.
 - If a reusable selector is missing or stale, update the corresponding
   `GUI/tests` page object or helper in the Brunel repo after validating the
   live DOM.
@@ -93,6 +102,14 @@ Angular/Electron GUI through either Chrome DevTools MCP or Playwright MCP.
   in the running app.
 - New GUI feature development: DevTools-backed visual validation exists for the
   implemented UI or UX change before the task is considered complete.
+- New GUI feature development: the implementation reflects clean architecture,
+  strong software practices, and polished modern CSS styling appropriate to the
+  feature.
+- New GUI feature development: Playwright coverage exists under
+  `$BRUNEL_IDEAS_ROOT/GUI/tests` for functional behavior, template or rendering
+  correctness, and CSS styling or visual integrity.
+- New GUI feature development: the relevant Playwright tests have been run and
+  verified as passing.
 - Testing work: test coverage or explicit manual-flow evidence is provided, and
   Playwright artifacts are retained when they materially support the result.
 - Debugging work: the likely cause plus supporting GUI evidence is captured.

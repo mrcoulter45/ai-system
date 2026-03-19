@@ -56,6 +56,11 @@ selector and workflow knowledge:
   and template combinations.
 - Save artifacts in a predictable output directory and keep screenshots or
   traces attached to the task result when possible.
+- For new GUI feature delivery, add or update coverage under
+  `$BRUNEL_IDEAS_ROOT/GUI/tests` for functional behavior, template or rendering
+  correctness, and CSS styling or visual integrity.
+- Execute the relevant Playwright tests and keep the passing result as
+  completion evidence.
 
 ## When Playwright MCP Is The Better Fit
 
