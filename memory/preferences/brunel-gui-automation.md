@@ -23,6 +23,21 @@
   styling that fits the surrounding Brunel UI.
 - Required automated coverage location for new GUI features:
   `$BRUNEL_IDEAS_ROOT/GUI/tests`
+- Primary repo-local GUI context entry point:
+  `$BRUNEL_IDEAS_ROOT/GUI/agent/README.md`
+- Prefer the generated docs under
+  `$BRUNEL_IDEAS_ROOT/GUI/src/app/**/<folder-name>.md`
+  plus the matching narratives under
+  `$BRUNEL_IDEAS_ROOT/GUI/agent/manual-overrides/**`
+  as the first-pass codebase map for Brunel GUI work.
+- Generated docs under `$BRUNEL_IDEAS_ROOT/GUI/src/app/**` are read-only;
+  update the matching manual override and regenerate when curated narrative
+  context changes.
+- Review `$BRUNEL_IDEAS_ROOT/GUI/agent/lessons-learned/index.md` before
+  non-trivial GUI work, especially canvas, routing, styling, DRC, or
+  CE-integrated changes.
+- Treat `$BRUNEL_IDEAS_ROOT/GUI/agent/context/index.json` as a generated
+  navigation aid that may need local rebuild before it is trusted.
 - Prefer `tools/chrome-devtools-electron-mcp/scripts/start-brunel-devtools.sh`
   to launch Brunel for scripted work for either MCP tool.
 - Prefer `gui-test-headless` for repeatable automation. Use headed mode only

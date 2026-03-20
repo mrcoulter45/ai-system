@@ -1,7 +1,7 @@
 interface:
   display_name: "Brunel GUI Development"
   short_description: "Build and validate Brunel GUI changes"
-  default_prompt: "Use $brunel-gui-development to implement a Brunel GUI change with clean architecture, strong software practices, and polished CSS, validate it immediately with Chrome DevTools MCP, then create the required Playwright coverage under $BRUNEL_IDEAS_ROOT/GUI/tests and verify the tests pass."
+  default_prompt: "Use $brunel-gui-development with the Brunel project guidance and matching generated docs or manual overrides to implement a GUI change with clean architecture, strong software practices, and polished CSS, validate it immediately with Chrome DevTools MCP, then create the required Playwright coverage under $BRUNEL_IDEAS_ROOT/GUI/tests, preserve doc parity for GUI/src/app when relevant, and verify the tests pass."
 dependencies:
   tools:
     - type: "mcp"

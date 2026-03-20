@@ -1,7 +1,7 @@
 interface:
   display_name: "Brunel GUI Testing"
   short_description: "Build or diagnose Brunel GUI tests"
-  default_prompt: "Use $brunel-gui-testing to create or update comprehensive Playwright coverage under $BRUNEL_IDEAS_ROOT/GUI/tests for behavior, rendering, and styling, and verify the relevant tests pass before the task is complete."
+  default_prompt: "Use $brunel-gui-testing to consult the matching Brunel docs or overrides, create or update comprehensive Playwright coverage under $BRUNEL_IDEAS_ROOT/GUI/tests for behavior, rendering, and styling, favor the smallest regression that proves the gap, and verify the relevant tests pass before the task is complete."
 dependencies:
   tools:
     - type: "mcp"

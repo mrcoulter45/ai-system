@@ -10,6 +10,18 @@ incorrectly.
 
 ## Load First
 
+- Read `knowledge/projects/arm-interconnect-architect/AGENTS.md`.
+- Read `knowledge/projects/arm-interconnect-architect/architecture/repository-map.md`.
+- Read `knowledge/projects/arm-interconnect-architect/guidelines/source-of-truth.md`.
+- Read `knowledge/projects/arm-interconnect-architect/ce/overview.md` when the
+  suspected failure path touches CE APIs, product metadata, DRC, build,
+  generate, or example behavior.
+- Read
+  `knowledge/projects/arm-interconnect-architect/testing/build-test-and-ci.md`
+  when the bug is tied to automation, regression, or delivery tooling.
+- Read `knowledge/projects/arm-interconnect-architect/gui/agent-context-framework.md`.
+- Read `knowledge/projects/arm-interconnect-architect/gui/codebase-map.md`.
+- Read `knowledge/projects/arm-interconnect-architect/gui/lessons-learned.md`.
 - Read `skills/domains/devtools/drive-electron-gui/SKILL.md`.
 - Read `skills/domains/playwright/drive-electron-gui-with-playwright/SKILL.md`
   when deterministic replay or trace capture would help.
@@ -23,31 +35,39 @@ incorrectly.
 
 - Start with `chrome-devtools-electron-mcp` for first-pass debugging,
   exploratory interaction, and live GUI understanding.
+- Use the matching generated docs, manual overrides, and lesson summaries to
+  narrow ownership and likely failure modes before patching code.
 - Reproduce the bug in the running Electron app before theorizing.
 - Collect DOM, console, and screenshot evidence early.
 - Use `evaluate_script` for targeted state inspection or hypothesis checks.
 - Use Playwright traces or `browser_run_code` when deterministic reproduction
   will narrow the divergence faster.
+- When the symptom reaches through `DataService`, project load, reload, or title
+  behavior, inspect the Angular, Electron, and Python sides together.
 - Keep a clear chain from symptom to likely cause.
 
 ## Procedure
 
-1. Launch or attach to Brunel through the MCP tool that best matches the bug.
+1. Read the relevant generated docs, manual overrides, and lesson entries for
+   the affected surface when the ownership is not already obvious.
+2. Launch or attach to Brunel through the MCP tool that best matches the bug.
    Default to `chrome-devtools-electron-mcp` unless deterministic replay is the
    clearly better first step.
-2. Reproduce the faulty flow step by step.
-3. Capture a fresh snapshot and screenshot at the first visible divergence.
-4. Collect console messages and relevant network activity.
-5. Inspect the DOM, route, control state, or Angular-driven values with
+3. Reproduce the faulty flow step by step.
+4. Capture a fresh snapshot and screenshot at the first visible divergence.
+5. Collect console messages and relevant network activity.
+6. Inspect the DOM, route, control state, or Angular-driven values with
    `evaluate_script` or `browser_run_code`.
-6. Identify the most likely cause and verify it when possible.
-7. If you fix the issue, replay the flow and capture post-fix evidence.
+7. Identify the most likely cause and verify it when possible.
+8. If you fix the issue, replay the flow, capture post-fix evidence, and keep
+   Brunel doc parity if the patch touched `GUI/src/app/**`.
 
 ## Output Guidance
 
 - State the observed symptom.
 - State the strongest evidence.
 - State the likely cause or confirmed cause.
+- Note any lesson summary or generated doc that was especially relevant.
 - If unresolved, name the next best diagnostic step.
 
 ## Avoid

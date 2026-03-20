@@ -23,6 +23,25 @@ Angular/Electron GUI through either Chrome DevTools MCP or Playwright MCP.
 
 - Confirm the task really needs live GUI evidence rather than static code
   inspection alone.
+- Load `knowledge/projects/arm-interconnect-architect/AGENTS.md`,
+  `knowledge/projects/arm-interconnect-architect/architecture/repository-map.md`,
+  and `knowledge/projects/arm-interconnect-architect/guidelines/source-of-truth.md`
+  before acting.
+- Load the relevant Brunel GUI knowledge docs next.
+- If the task reaches into CE APIs, product metadata, examples, CI, or release
+  tooling, also load
+  `knowledge/projects/arm-interconnect-architect/ce/overview.md`
+  or
+  `knowledge/projects/arm-interconnect-architect/testing/build-test-and-ci.md`
+  as appropriate.
+- For non-trivial work, skim the matching generated docs under
+  `$BRUNEL_IDEAS_ROOT/GUI/src/app/**/<folder-name>.md`, the matching manual
+  overrides under `$BRUNEL_IDEAS_ROOT/GUI/agent/manual-overrides/**`, and the
+  lessons index under `$BRUNEL_IDEAS_ROOT/GUI/agent/lessons-learned/index.md`.
+- If the affected surface is unclear, use repo-local context helpers or
+  existing `GUI/tests` page objects to narrow the likely files before editing.
+- If the task touches `GUI/src/app/**`, remember that generated docs are
+  read-only outputs and documentation parity is required.
 - Launch Brunel with
   `tools/chrome-devtools-electron-mcp/scripts/start-brunel-devtools.sh` unless
   it is already running with CDP enabled.
@@ -79,6 +98,12 @@ Angular/Electron GUI through either Chrome DevTools MCP or Playwright MCP.
 - Confirm the updated UI or UX visually in the running app before continuing.
 - Replay the affected flow in the live GUI.
 - Update tests or selectors when the user-facing behavior changed.
+- If the change touches `$BRUNEL_IDEAS_ROOT/GUI/src/app/**`, build the GUI with
+  the repo-supported Node 22 environment after meaningful front-end changes.
+- If the change touches `$BRUNEL_IDEAS_ROOT/GUI/src/app/**`, preserve
+  documentation parity: update the matching manual override instead of
+  hand-editing generated docs, regenerate docs when needed, and run the
+  doc-drift guard when it materially applies.
 - For test-related work, use existing `GUI/tests` fixtures, project matrix
   conventions, and page objects as the selector source of truth.
 - For new GUI feature work, create or update Playwright coverage under
@@ -100,6 +125,9 @@ Angular/Electron GUI through either Chrome DevTools MCP or Playwright MCP.
 - Visible UI change: screenshot or equivalent DOM evidence exists.
 - Interactive behavior change: the affected flow has been replayed successfully
   in the running app.
+- GUI source changes: documentation parity is preserved for affected
+  `GUI/src/app/**` surfaces, with generated docs refreshed or explicitly
+  confirmed unchanged when parity applies.
 - New GUI feature development: DevTools-backed visual validation exists for the
   implemented UI or UX change before the task is considered complete.
 - New GUI feature development: the implementation reflects clean architecture,
